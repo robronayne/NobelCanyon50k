@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nobel Canyon 50k Training Plan</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #1e293b;
+  line-height: 1.6;
+  padding: 20px;
+}
+.container { max-width: 1400px; margin: 0 auto; }
+.header {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  text-align: center;
+}
+.header h1 { font-size: 2.5rem; color: #1e3a8a; margin-bottom: 12px; font-weight: 900; }
+.header .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 24px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.stat {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+.stat-value { font-size: 1.8rem; font-weight: 800; }
+.stat-label { font-size: 0.75rem; opacity: 0.9; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.controls {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+.controls h3 {
+  font-size: 1rem;
+  color: #475569;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+.filter-btn {
+  padding: 12px 20px;
+  border: 2px solid #e2e8f0;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+}
+.filter-btn:hover { border-color: #3b82f6; background: #eff6ff; }
+.filter-btn.active { border-color: #3b82f6; background: #3b82f6; color: white; }
+
+.week-card {
+  background: white;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+.week-card.hidden { display: none; }
+.week-header {
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  color: white;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+.week-header:hover { background: linear-gradient(135deg, #1e40af, #2563eb); }
+.week-title { font-size: 1.3rem; font-weight: 800; }
+.week-subtitle { font-size: 0.9rem; opacity: 0.9; margin-top: 4px; }
+.week-badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: rgba(255,255,255,0.2);
+}
+.week-content {
+  padding: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.week-content.expanded { max-height: 3000px; }
+.glossary-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.glossary-content.expanded { max-height: 2000px; }
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1px;
+  background: #e2e8f0;
+}
+.day {
+  background: white;
+  padding: 20px;
+  min-height: 200px;
+}
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f1f5f9;
+}
+.day-name { font-weight: 800; font-size: 0.85rem; color: #475569; }
+.day-date { font-size: 0.75rem; color: #94a3b8; }
+.workout-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+}
+.workout-miles {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+.workout-details {
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.7;
+}
+.workout-details ul { padding-left: 16px; margin-top: 4px; }
+.workout-details li { margin-bottom: 4px; }
+
+.badge-rest { background: #f1f5f9; color: #64748b; }
+.badge-easy { background: #dcfce7; color: #166534; }
+.badge-intervals { background: #ffedd5; color: #c2410c; }
+.badge-hills { background: #fee2e2; color: #991b1b; }
+.badge-tempo { background: #ede9fe; color: #6d28d9; }
+.badge-long { background: #dbeafe; color: #1e40af; }
+.badge-b2b { background: #bfdbfe; color: #1d4ed8; }
+.badge-race { background: #fde68a; color: #78350f; }
+
+.race-strategy {
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  color: white;
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+.race-strategy h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 20px; }
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+.strategy-card {
+  background: rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 20px;
+}
+.strategy-card h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+.strategy-card ul { padding-left: 20px; line-height: 1.8; }
+
+@media print {
+  body { background: white; }
+  .controls { display: none; }
+  .week-content { max-height: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <img src="nobel.webp" alt="Nobel Canyon" style="max-width: 200px; height: auto; margin-bottom: 16px; border-radius: 12px;">
+    <h1 id="race-title">Loading Training Plan...</h1>
+    <div class="subtitle" id="race-subtitle"></div>
+    <div class="stats" id="stats-container"></div>
+  </div>
+
+  <div class="controls">
+    <h3>Filter by Phase</h3>
+    <div class="filter-grid">
+      <button class="filter-btn active" onclick="filterWeeks('all')">All Weeks</button>
+      <button class="filter-btn" onclick="filterWeeks('base')">Base Building</button>
+      <button class="filter-btn" onclick="filterWeeks('build')">Build Phase</button>
+      <button class="filter-btn" onclick="filterWeeks('deload')">De-Load Weeks</button>
+      <button class="filter-btn" onclick="filterWeeks('peak')">Peak Weeks</button>
+      <button class="filter-btn" onclick="filterWeeks('taper')">Taper & Race</button>
+    </div>
+  </div>
+
+  <div class="race-strategy" style="background: white; color: #1e293b;">
+    <h2 style="color: #1e3a8a; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleGlossary(this)">
+      <span>📖 Workout Glossary</span>
+      <span style="font-size: 1.2rem;">▼</span>
+    </h2>
+    <div class="glossary-content" id="glossary-content">
+      <div class="strategy-grid" id="glossary-container"></div>
+    </div>
+  </div>
+
+  <div id="weeks-container"></div>
+
+  <div class="race-strategy">
+    <h2>🏁 Race Day Strategy</h2>
+    <div class="strategy-grid" id="strategy-container"></div>
+  </div>
+</div>
+
+<script src="training-plan.js"></script>
+<script>
+function init() {
+  const plan = trainingPlan;
+  
+  document.getElementById('race-title').textContent = `${plan.meta.race} Training Plan`;
+  document.getElementById('race-subtitle').textContent = 
+    `${plan.meta.location} • ${plan.meta.date} • ${plan.meta.elevation} Elevation Gain • ${plan.meta.temperature}`;
+  
+  const statsHtml = `
+    <div class="stat"><div class="stat-value">12</div><div class="stat-label">Weeks</div></div>
+    <div class="stat"><div class="stat-value">${plan.meta.startDate.split(',')[0]}</div><div class="stat-label">Start Date</div></div>
+    <div class="stat"><div class="stat-value">${plan.meta.currentMpw}</div><div class="stat-label">Current mpw</div></div>
+    <div class="stat"><div class="stat-value">${plan.meta.peakMpw}</div><div class="stat-label">Peak mpw</div></div>
+    <div class="stat"><div class="stat-value">${plan.meta.peakLongRun}</div><div class="stat-label">Peak Long Run</div></div>
+  `;
+  document.getElementById('stats-container').innerHTML = statsHtml;
+  
+  const glossaryHtml = `
+    <div class="strategy-card" style="background: #f8fafc; color: #1e293b;">
+      <h4 style="color: #1e3a8a;">${plan.workoutGlossary.mileageNotation.title}</h4>
+      <p style="line-height: 1.8; margin-top: 8px;">${plan.workoutGlossary.mileageNotation.explanation}</p>
+    </div>
+    <div class="strategy-card" style="background: #f8fafc; color: #1e293b;">
+      <h4 style="color: #1e3a8a;">${plan.workoutGlossary.dynamicDrills.title}</h4>
+      <p style="line-height: 1.8; margin-top: 8px; margin-bottom: 8px;">${plan.workoutGlossary.dynamicDrills.description}</p>
+      <ul style="color: #1e293b;">${plan.workoutGlossary.dynamicDrills.exercises.map(e => `<li>${e}</li>`).join('')}</ul>
+      <p style="margin-top: 8px; font-style: italic; color: #64748b;">${plan.workoutGlossary.dynamicDrills.totalTime}</p>
+    </div>
+    <div class="strategy-card" style="background: #f8fafc; color: #1e293b;">
+      <h4 style="color: #1e3a8a;">${plan.workoutGlossary.powerHiking.title}</h4>
+      <p style="line-height: 1.8; margin-top: 8px;">${plan.workoutGlossary.powerHiking.description}</p>
+    </div>
+    <div class="strategy-card" style="background: #f8fafc; color: #1e293b;">
+      <h4 style="color: #1e3a8a;">${plan.workoutGlossary.strides.title}</h4>
+      <p style="line-height: 1.8; margin-top: 8px; margin-bottom: 10px;">${plan.workoutGlossary.strides.description}</p>
+      <ul style="color: #1e293b; margin-bottom: 10px;">${plan.workoutGlossary.strides.howTo.map(s => `<li>${s}</li>`).join('')}</ul>
+      <p style="line-height: 1.8; margin-bottom: 6px;"><strong>Feel:</strong> ${plan.workoutGlossary.strides.whatItShouldFeelLike}</p>
+      <p style="line-height: 1.8; color: #dc2626;"><strong>Avoid:</strong> ${plan.workoutGlossary.strides.whatToAvoid}</p>
+    </div>
+  `;
+  document.getElementById('glossary-container').innerHTML = glossaryHtml;
+  
+  const weeksHtml = plan.weeks.map(week => {
+    const daysHtml = week.days.map(day => {
+      const badgeClass = `badge-${day.type}`;
+      const detailsList = day.details.map(d => `<li>${d}</li>`).join('');
+      return `
+        <div class="day">
+          <div class="day-header">
+            <span class="day-name">${day.day}</span>
+            <span class="day-date">${day.date}</span>
+          </div>
+          <span class="workout-badge ${badgeClass}">${day.workout}</span>
+          ${day.miles ? `<div class="workout-miles">${day.miles} ${day.miles.includes('~') ? '' : 'miles'}</div>` : ''}
+          <div class="workout-details">
+            <ul>${detailsList}</ul>
+          </div>
+        </div>
+      `;
+    }).join('');
+    
+    return `
+      <div class="week-card" data-phase="${week.phase}">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <div>
+            <div class="week-title">Week ${week.number} — ${week.dates}</div>
+            <div class="week-subtitle">${week.miles} miles • ${week.focus}</div>
+          </div>
+          <span class="week-badge">${week.phase.toUpperCase()}</span>
+        </div>
+        <div class="week-content">
+          <div class="days-grid">${daysHtml}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('weeks-container').innerHTML = weeksHtml;
+  
+  const strategyHtml = `
+    <div class="strategy-card">
+      <h4>${plan.raceStrategy.preRace.title}</h4>
+      <ul>${plan.raceStrategy.preRace.steps.map(s => `<li>${s}</li>`).join('')}</ul>
+    </div>
+    <div class="strategy-card">
+      <h4>${plan.raceStrategy.miles0to10.title}</h4>
+      <ul>${plan.raceStrategy.miles0to10.strategy.map(s => `<li>${s}</li>`).join('')}</ul>
+    </div>
+    <div class="strategy-card">
+      <h4>${plan.raceStrategy.miles10to20.title}</h4>
+      <ul>${plan.raceStrategy.miles10to20.strategy.map(s => `<li>${s}</li>`).join('')}</ul>
+    </div>
+    <div class="strategy-card">
+      <h4>${plan.raceStrategy.miles20to31.title}</h4>
+      <ul>${plan.raceStrategy.miles20to31.strategy.map(s => `<li>${s}</li>`).join('')}</ul>
+    </div>
+    <div class="strategy-card">
+      <h4>${plan.raceStrategy.heatManagement.title}</h4>
+      <ul>${plan.raceStrategy.heatManagement.tips.map(s => `<li>${s}</li>`).join('')}</ul>
+    </div>
+  `;
+  document.getElementById('strategy-container').innerHTML = strategyHtml;
+}
+
+function toggleWeek(header) {
+  const content = header.nextElementSibling;
+  content.classList.toggle('expanded');
+}
+
+function toggleGlossary(header) {
+  const content = document.getElementById('glossary-content');
+  const arrow = header.querySelector('span:last-child');
+  content.classList.toggle('expanded');
+  arrow.textContent = content.classList.contains('expanded') ? '▲' : '▼';
+}
+
+function filterWeeks(phase) {
+  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  
+  document.querySelectorAll('.week-card').forEach(card => {
+    if (phase === 'all') {
+      card.classList.remove('hidden');
+    } else {
+      const cardPhase = card.dataset.phase;
+      card.classList.toggle('hidden', cardPhase !== phase);
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
