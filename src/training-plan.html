@@ -8,7 +8,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { 
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
   color: #1e293b;
   line-height: 1.6;
   padding: 20px;
@@ -22,7 +22,7 @@ body {
   box-shadow: 0 10px 40px rgba(0,0,0,0.15);
   text-align: center;
 }
-.header h1 { font-size: 2.5rem; color: #1e3a8a; margin-bottom: 12px; font-weight: 900; }
+.header h1 { font-size: 2.5rem; color: #c2410c; margin-bottom: 12px; font-weight: 900; }
 .header .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 24px; }
 .stats {
   display: grid;
@@ -31,7 +31,7 @@ body {
   margin-top: 24px;
 }
 .stat {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  background: linear-gradient(135deg, #f97316, #ea580c);
   color: white;
   padding: 16px;
   border-radius: 12px;
@@ -69,8 +69,8 @@ body {
   transition: all 0.2s;
   font-size: 0.9rem;
 }
-.filter-btn:hover { border-color: #3b82f6; background: #eff6ff; }
-.filter-btn.active { border-color: #3b82f6; background: #3b82f6; color: white; }
+.filter-btn:hover { border-color: #f97316; background: #ffedd5; }
+.filter-btn.active { border-color: #f97316; background: #f97316; color: white; }
 
 .week-card {
   background: white;
@@ -81,7 +81,7 @@ body {
 }
 .week-card.hidden { display: none; }
 .week-header {
-  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  background: linear-gradient(135deg, #c2410c, #f97316);
   color: white;
   padding: 20px 24px;
   display: flex;
@@ -89,7 +89,7 @@ body {
   align-items: center;
   cursor: pointer;
 }
-.week-header:hover { background: linear-gradient(135deg, #1e40af, #2563eb); }
+.week-header:hover { background: linear-gradient(135deg, #9a3412, #ea580c); }
 .week-title { font-size: 1.3rem; font-weight: 800; }
 .week-subtitle { font-size: 0.9rem; opacity: 0.9; margin-top: 4px; }
 .week-badge {
@@ -108,12 +108,6 @@ body {
   transition: max-height 0.3s ease;
 }
 .week-content.expanded { max-height: 3000px; }
-.glossary-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-.glossary-content.expanded { max-height: 2000px; }
 .days-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -161,15 +155,16 @@ body {
 
 .badge-rest { background: #f1f5f9; color: #64748b; }
 .badge-easy { background: #dcfce7; color: #166534; }
+.badge-trail { background: #d1fae5; color: #065f46; }
 .badge-intervals { background: #ffedd5; color: #c2410c; }
 .badge-hills { background: #fee2e2; color: #991b1b; }
 .badge-tempo { background: #ede9fe; color: #6d28d9; }
-.badge-long { background: #dbeafe; color: #1e40af; }
-.badge-b2b { background: #bfdbfe; color: #1d4ed8; }
+.badge-long { background: #ffedd5; color: #c2410c; }
+.badge-b2b { background: #fed7aa; color: #9a3412; }
 .badge-race { background: #fde68a; color: #78350f; }
 
 .race-strategy {
-  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  background: linear-gradient(135deg, #c2410c, #f97316);
   color: white;
   border-radius: 16px;
   padding: 32px;
@@ -213,19 +208,11 @@ body {
       <button class="filter-btn active" onclick="filterWeeks('all')">All Weeks</button>
       <button class="filter-btn" onclick="filterWeeks('base')">Base Building</button>
       <button class="filter-btn" onclick="filterWeeks('build')">Build Phase</button>
-      <button class="filter-btn" onclick="filterWeeks('deload')">De-Load Weeks</button>
+      <button class="filter-btn" onclick="filterWeeks('recovery')">Recovery Weeks</button>
       <button class="filter-btn" onclick="filterWeeks('peak')">Peak Weeks</button>
-      <button class="filter-btn" onclick="filterWeeks('taper')">Taper & Race</button>
-    </div>
-  </div>
-
-  <div class="race-strategy" style="background: white; color: #1e293b;">
-    <h2 style="color: #1e3a8a; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleGlossary(this)">
-      <span>📖 Workout Glossary</span>
-      <span style="font-size: 1.2rem;">▼</span>
-    </h2>
-    <div class="glossary-content" id="glossary-content">
-      <div class="strategy-grid" id="glossary-container"></div>
+      <button class="filter-btn" onclick="filterWeeks('sharpen')">Sharpen Week</button>
+      <button class="filter-btn" onclick="filterWeeks('taper')">Taper Week</button>
+      <button class="filter-btn" onclick="filterWeeks('race')">Race Week</button>
     </div>
   </div>
 
@@ -255,31 +242,6 @@ function init() {
   `;
   document.getElementById('stats-container').innerHTML = statsHtml;
   
-  const glossaryHtml = `
-    <div class="strategy-card" style="background: #f8fafc; color: #1e293b;">
-      <h4 style="color: #1e3a8a;">${plan.workoutGlossary.mileageNotation.title}</h4>
-      <p style="line-height: 1.8; margin-top: 8px;">${plan.workoutGlossary.mileageNotation.explanation}</p>
-    </div>
-    <div class="strategy-card" style="background: #f8fafc; color: #1e293b;">
-      <h4 style="color: #1e3a8a;">${plan.workoutGlossary.dynamicDrills.title}</h4>
-      <p style="line-height: 1.8; margin-top: 8px; margin-bottom: 8px;">${plan.workoutGlossary.dynamicDrills.description}</p>
-      <ul style="color: #1e293b;">${plan.workoutGlossary.dynamicDrills.exercises.map(e => `<li>${e}</li>`).join('')}</ul>
-      <p style="margin-top: 8px; font-style: italic; color: #64748b;">${plan.workoutGlossary.dynamicDrills.totalTime}</p>
-    </div>
-    <div class="strategy-card" style="background: #f8fafc; color: #1e293b;">
-      <h4 style="color: #1e3a8a;">${plan.workoutGlossary.powerHiking.title}</h4>
-      <p style="line-height: 1.8; margin-top: 8px;">${plan.workoutGlossary.powerHiking.description}</p>
-    </div>
-    <div class="strategy-card" style="background: #f8fafc; color: #1e293b;">
-      <h4 style="color: #1e3a8a;">${plan.workoutGlossary.strides.title}</h4>
-      <p style="line-height: 1.8; margin-top: 8px; margin-bottom: 10px;">${plan.workoutGlossary.strides.description}</p>
-      <ul style="color: #1e293b; margin-bottom: 10px;">${plan.workoutGlossary.strides.howTo.map(s => `<li>${s}</li>`).join('')}</ul>
-      <p style="line-height: 1.8; margin-bottom: 6px;"><strong>Feel:</strong> ${plan.workoutGlossary.strides.whatItShouldFeelLike}</p>
-      <p style="line-height: 1.8; color: #dc2626;"><strong>Avoid:</strong> ${plan.workoutGlossary.strides.whatToAvoid}</p>
-    </div>
-  `;
-  document.getElementById('glossary-container').innerHTML = glossaryHtml;
-  
   const weeksHtml = plan.weeks.map(week => {
     const daysHtml = week.days.map(day => {
       const badgeClass = `badge-${day.type}`;
@@ -291,7 +253,7 @@ function init() {
             <span class="day-date">${day.date}</span>
           </div>
           <span class="workout-badge ${badgeClass}">${day.workout}</span>
-          ${day.miles ? `<div class="workout-miles">${day.miles} ${day.miles.includes('~') ? '' : 'miles'}</div>` : ''}
+          ${day.miles && day.miles !== '0' ? `<div class="workout-miles">${day.miles} mi${day.vert ? ` • ${day.vert} ft` : ''}</div>` : ''}
           <div class="workout-details">
             <ul>${detailsList}</ul>
           </div>
@@ -304,7 +266,7 @@ function init() {
         <div class="week-header" onclick="toggleWeek(this)">
           <div>
             <div class="week-title">Week ${week.number} — ${week.dates}</div>
-            <div class="week-subtitle">${week.miles} miles • ${week.focus}</div>
+            <div class="week-subtitle">${week.miles} miles • ${week.vert} ft vert • ${week.focus}</div>
           </div>
           <span class="week-badge">${week.phase.toUpperCase()}</span>
         </div>
@@ -344,13 +306,6 @@ function init() {
 function toggleWeek(header) {
   const content = header.nextElementSibling;
   content.classList.toggle('expanded');
-}
-
-function toggleGlossary(header) {
-  const content = document.getElementById('glossary-content');
-  const arrow = header.querySelector('span:last-child');
-  content.classList.toggle('expanded');
-  arrow.textContent = content.classList.contains('expanded') ? '▲' : '▼';
 }
 
 function filterWeeks(phase) {
